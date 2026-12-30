@@ -1,0 +1,11 @@
+{
+  "name": "ticket-triage-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "ai": { "binding": "AI" },
+  // 10 requests per minute per visitor, counted per Cloudflare location.
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "4201", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "ticket-triage-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Public AI API that turns a support message in Dutch, French or English into a category, a priority and a short summary.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4.36.0" }
+}
