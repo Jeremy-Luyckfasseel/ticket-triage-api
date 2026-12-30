@@ -19,7 +19,7 @@ Recorded answer from the live API, 30 December 2026:
   "category": "network",
   "priority": "critical",
   "summary": "Hele verdieping heeft geen wifi",
-  "reason": "Many people can't work",
+  "reason": "many people can't work",
   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
 ```
