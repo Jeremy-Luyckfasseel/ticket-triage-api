@@ -7,20 +7,19 @@ A small public AI API for helpdesks. Send it a support message in Dutch, French 
 ## Use it
 
 ```bash
-curl -X POST https://YOUR-URL/triage \
+curl -X POST https://ticket-triage-api.luyckfasseel-jeremy.workers.dev/triage \
   -H 'content-type: application/json' \
   -d '{"text":"Sinds vanochtend kan niemand op de tweede verdieping nog op het wifi-netwerk."}'
 ```
 
-The answer has this shape (values are an illustration, not a recorded answer):
+Recorded answer from the live API, 30 December 2026:
 
 ```json
 {
-  "language": "nl",
   "category": "network",
   "priority": "critical",
-  "summary": "Niemand op de tweede verdieping kan op het wifi-netwerk.",
-  "reason": "A whole floor can't work.",
+  "summary": "Hele verdieping heeft geen wifi",
+  "reason": "Many people can't work",
   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
 ```
@@ -46,7 +45,8 @@ Errors always look like `{"error":{"code":"...","message":"..."}}`.
 - The message is quoted as data and angle brackets are removed, which makes prompt injection harder. It doesn't make it impossible. The worst result is a wrong label, because the output can only hold values from the schema and two short texts.
 - The API doesn't store or log messages. Cloudflare processes them to run the model. Don't send personal data.
 - The rate limit is approximate and counted per Cloudflare location.
-- The AI can be wrong. A person should check a priority before acting on it.
+- The summary should follow the language of the message, but it sometimes comes back in English.
+- The AI can be wrong. In a live test on 30 December 2026 it chose the right category and priority for all seven messages, which is too few to call it reliable. A person should check a priority before acting on it.
 
 ## Run and deploy
 

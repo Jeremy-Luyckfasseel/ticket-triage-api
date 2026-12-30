@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import worker from '../src/index.js';
 import { buildRequest, parseResult } from '../src/triage.js';
 
-const good = { language: 'nl', category: 'network', priority: 'critical', summary: 'Wifi werkt niet op de tweede verdieping.', reason: 'A whole floor is affected.' };
+const good = { category: 'network', priority: 'critical', summary: 'Wifi werkt niet op de tweede verdieping.', reason: 'A whole floor is affected.' };
 const env = (response = good, allowed = true) => {
   const calls = [];
   return {

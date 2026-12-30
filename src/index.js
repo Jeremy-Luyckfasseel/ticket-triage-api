@@ -2,8 +2,8 @@ import { MODEL, triage } from './triage.js';
 import { docsPage } from './docs.js';
 import { openapi } from './openapi.js';
 
-export const MIN_CHARS = 10;
-export const MAX_CHARS = 2000;
+const MIN_CHARS = 10;
+const MAX_CHARS = 2000;
 const MAX_BYTES = 10_000;
 
 const headers = {
